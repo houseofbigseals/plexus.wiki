@@ -16,6 +16,7 @@ source new_env/bin/activate
 ```
 python3 -m pip install super_package_hahah-0.0.1-py3-none-any.whl --upgrade  
 ```
+под `super_package_hahah-0.0.1-py3-none-any.whl` подразумевается название .whl-файла, который лежит в папке dist репозитория
 теперь, активируя этот venv, вы можете работать с собранным проектом, не боясь загадить всяким мусором свой основной питон и его dist-packages. Чтобы выйти из venv нужно ввести
 ```
 deactivate
