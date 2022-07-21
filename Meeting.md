@@ -51,4 +51,18 @@ if __name__ == "__main__":
 
 Разберем его по порядку: 
 
-Сначала мы должны 
+Сначала мы должны создать объект-наследник класса BaseNode. Это основной способ создания пользовательских нод. В __init__ этого объекта нужно вызвать `super().__init__(endpoint, list_of_nodes, is_daemon)`. Класс BaseNode - это виртуальный класс, наследник класса Process из библиотеки [multiprocessing](https://docs.python.org/3/library/multiprocessing.html). Поэтому в наборе его стартовых параметров есть параметр is_daemon - это значит что процесс нашей ноды будет работать в фоновом режиме. [Подробнее тут](https://superfastpython.com/daemon-process-in-python/)  
+```
+class HelloWorldNode(BaseNode):
+    """
+
+    """
+    def __init__(self, endpoint: str, list_of_nodes: list, is_daemon: bool = True):
+        super().__init__(endpoint, list_of_nodes, is_daemon)
+        self._annotation = "node for system tests"
+        # self._devices.extend([])
+        self.sleep_timer_delay = 0  # global sleep interval can be modified inside system_timer in ms
+        self.time_quant = 10  # ms
+```
+ 
+
