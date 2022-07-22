@@ -14,7 +14,6 @@ plexus позволяет создавать ноды, обмениваться 
 
 ## Оглавление
 
-[Установка](https://github.com/houseofbigseals/plexus/wiki/Installation)
-
-[Hello world!](https://github.com/houseofbigseals/plexus/wiki/Meeting)  
-[page 2](https://github.com/houseofbigseals/plexus/wiki/page-2)  
+[Установка](https://github.com/houseofbigseals/plexus/wiki/Installation)  
+[Hello world!](https://github.com/houseofbigseals/plexus/wiki/Meeting)    
+[User API](https://github.com/houseofbigseals/plexus/wiki/Plexus-API)    
