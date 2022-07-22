@@ -51,7 +51,7 @@ if __name__ == "__main__":
 
 Разберем его по порядку: 
 
-Сначала мы должны создать объект-наследник класса BaseNode. Это основной способ создания пользовательских нод. В __init__ этого объекта нужно вызвать `super().__init__(endpoint, list_of_nodes, is_daemon)`. Класс BaseNode - это виртуальный класс, наследник класса Process из библиотеки [multiprocessing](https://docs.python.org/3/library/multiprocessing.html). Поэтому в наборе его стартовых параметров есть параметр is_daemon - это значит что процесс нашей ноды будет работать в фоновом режиме. [Подробнее тут](https://superfastpython.com/daemon-process-in-python/)  
+Сначала мы должны создать объект-наследник класса BaseNode. Это основной способ создания пользовательских нод. В `__init__` этого объекта нужно вызвать `super().__init__(endpoint, list_of_nodes, is_daemon)`. Класс BaseNode - это виртуальный класс, наследник класса Process из библиотеки [multiprocessing](https://docs.python.org/3/library/multiprocessing.html). Поэтому в наборе его стартовых параметров есть параметр is_daemon - это значит что процесс нашей ноды будет работать в фоновом режиме. [Подробнее тут](https://superfastpython.com/daemon-process-in-python/)   В `__init__` ноды пользователь обычно создает переменные - атрибуты класса.
 ```
 class HelloWorldNode(BaseNode):
     """
@@ -65,4 +65,36 @@ class HelloWorldNode(BaseNode):
         self.time_quant = 10  # ms
 ```
  
+У абстрактного класса BaseNode есть один чисто виртуальный метод, который должен переопределить любой класс-наследник: `custom_preparation(self)`. В нем пользователь создает новые объекты типа `PeriodicCallback` и запускает их. `PeriodicCallback` это абстракция из фреймворка tornado, (использует его для реализации цикла обработки событий) она позволяет периодически запускать функцию пользователя через заданные промежутки времени. Подробнее можно посмотреть тут: [Tornado ioloop and all](https://www.tornadoweb.org/en/stable/ioloop.html)
 
+
+```
+    def custom_preparation(self):
+        self.logger("custom init")
+        self.system_stage_flag = "started"
+        self.system_timer = PeriodicCallback(self.on_system_timer, self.time_quant)  # ms
+        self.system_timer.start()
+```
+
+Последнее что необходимо сделать - написать ту функцию, которая будет периодически вызываться с помощью созданного ранее объекта  `PeriodicCallback` . 
+
+```
+    def on_system_timer(self):
+        if self.sleep_timer_delay > 0:
+            # it means that we have to wait some more time
+            # lets decrease global delay timer
+            self.sleep_timer_delay = self.sleep_timer_delay - self.time_quant
+
+        else:
+            self.logger("test periodic callback is alive!")
+            self.sleep_timer_delay = 2000  #ms
+```
+
+Вообще-то это может быть просто функция вида:  
+
+```
+def on_system_timer(self):
+    print("test periodic callback is alive!")
+```
+
+Использовать таймеры в ноде не обязательно, но в таком случае это будет пассивная нода - она просто будет отвечать на запросы, но сама ничего не будет делать.  
