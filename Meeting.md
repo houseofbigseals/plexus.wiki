@@ -6,8 +6,10 @@
 ```
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
-from plexus.nodes.node import BaseNode, PeriodicCallback
+try:
+    from src.plexus.nodes import BaseNode, PeriodicCallback, Message
+except Exception:
+    from plexus.nodes.node import BaseNode, PeriodicCallback
 
 
 
@@ -15,10 +17,9 @@ class HelloWorldNode(BaseNode):
     """
 
     """
-    def __init__(self, endpoint: str, list_of_nodes: list, is_daemon: bool = True):
-        super().__init__(endpoint, list_of_nodes, is_daemon)
+    def __init__(self, endpoint: str, network: list, is_daemon: bool = True):
+        super().__init__(endpoint, network, is_daemon)
         self._annotation = "node for system tests"
-        # self._devices.extend([])
         self.sleep_timer_delay = 0  # global sleep interval can be modified inside system_timer in ms
         self.time_quant = 10  # ms
 
@@ -41,26 +42,25 @@ class HelloWorldNode(BaseNode):
 
 
 if __name__ == "__main__":
-    list_of_nodes1 = [
-        {"address": "tcp://127.0.0.1:5678"}
+    network_1 = [
+        {"address": "tcp://10.9.0.24:5678"}
     ]
-    n1 = HelloWorldNode(endpoint=list_of_nodes1[0]['address'], list_of_nodes=list_of_nodes1)
+    n1 = HelloWorldNode(endpoint=network_1[0]['address'], network=network_1)
     n1.start()
     n1.join()
 ```
 
 Разберем его по порядку: 
 
-Сначала мы должны создать объект-наследник класса BaseNode. Это основной способ создания пользовательских нод. В `__init__` этого объекта нужно вызвать `super().__init__(endpoint, list_of_nodes, is_daemon)`. Класс BaseNode - это виртуальный класс, наследник класса Process из библиотеки [multiprocessing](https://docs.python.org/3/library/multiprocessing.html). Поэтому в наборе его стартовых параметров есть параметр is_daemon - это значит что процесс нашей ноды будет работать в фоновом режиме. [Подробнее тут](https://superfastpython.com/daemon-process-in-python/)   В `__init__` ноды пользователь обычно создает переменные - атрибуты класса.
+Сначала мы должны создать объект-наследник класса BaseNode. Это основной способ создания пользовательских нод. В `__init__` этого объекта нужно вызвать `super().__init__(endpoint, network, is_daemon)`. Класс BaseNode - это виртуальный класс, наследник класса Process из библиотеки [multiprocessing](https://docs.python.org/3/library/multiprocessing.html). Поэтому в наборе его стартовых параметров есть параметр is_daemon - это значит что процесс нашей ноды будет работать в фоновом режиме. [Подробнее тут](https://superfastpython.com/daemon-process-in-python/)   В `__init__` ноды пользователь обычно создает переменные - атрибуты класса.
 ```
 class HelloWorldNode(BaseNode):
     """
 
     """
-    def __init__(self, endpoint: str, list_of_nodes: list, is_daemon: bool = True):
-        super().__init__(endpoint, list_of_nodes, is_daemon)
+    def __init__(self, endpoint: str, network: list, is_daemon: bool = True):
+        super().__init__(endpoint, network, is_daemon)
         self._annotation = "node for system tests"
-        # self._devices.extend([])
         self.sleep_timer_delay = 0  # global sleep interval can be modified inside system_timer in ms
         self.time_quant = 10  # ms
 ```
@@ -104,10 +104,10 @@ def on_system_timer(self):
 
 ```
 if __name__ == "__main__":
-    list_of_nodes1 = [
+    network1 = [
         {"address": "tcp://127.0.0.1:5678"}
     ]
-    n1 = HelloWorldNode(endpoint=list_of_nodes1[0]['address'], list_of_nodes=list_of_nodes1)
+    n1 = HelloWorldNode(endpoint=network1[0]['address'], list_of_nodes=network1)
     n1.start()
     n1.join()
 ```
@@ -124,8 +124,8 @@ if __name__ == "__main__":
         {"address": "tcp://127.0.0.1:5678"},
         {"address": "tcp://127.0.0.1:5679"}
     ]
-    n1 = HelloWorldNode(endpoint=list_of_nodes1[0]['address'], list_of_nodes=list_of_nodes1)
-    n2 = HelloWorldNode(endpoint=list_of_nodes1[1]['address'], list_of_nodes=list_of_nodes1)
+    n1 = HelloWorldNode(endpoint=list_of_nodes1[0]['address'], network=list_of_nodes1)
+    n2 = HelloWorldNode(endpoint=list_of_nodes1[1]['address'], network=list_of_nodes1)
     n1.start()
     n2.start()
     n1.join()
