@@ -35,6 +35,11 @@ hello_msg = Message(
 ```
 import plexus.utils.console_client_api as ccapi
 
+network = [
+        {"address": "tcp://10.9.0.24:5569"}
+]
+
+
 user_api = ccapi.PlexusUserApi(
      endpoint="tcp://10.9.0.24:5151",
      list_of_nodes=network
