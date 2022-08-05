@@ -29,8 +29,9 @@ class StandControlNode(BaseNode):
 
         self._annotation = "control node for relay control"
         self.add_device(self.avr_relay_dev)
-        self.logger("my system commands")
-        self.logger(self.system_commands)
+
+        print("my system commands")
+        print(self.system_commands)
 
     def custom_preparation(self):
         pass
