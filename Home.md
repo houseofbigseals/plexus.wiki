@@ -19,3 +19,4 @@ plexus позволяет создавать ноды, обмениваться 
 [User API](https://github.com/houseofbigseals/plexus/wiki/Plexus-API)    
 [Devices](https://github.com/houseofbigseals/plexus/wiki/Device)   
 [Node with device](https://github.com/houseofbigseals/plexus/wiki/Node-with-device)  
+[Development](https://github.com/houseofbigseals/plexus/wiki/Contribution-to-code)  
